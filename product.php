@@ -10,6 +10,28 @@ require 'dbcon.php';
 
 $adminName = $_SESSION["user_name"];
 
+// Delete product
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["delete_product"])) {
+    $id = filter_input(INPUT_POST, "delete_product", FILTER_VALIDATE_INT);
+
+    if ($id) {
+        try {
+            $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
+            $stmt->execute([$id]);
+            $message = $stmt->rowCount() > 0
+                ? "Product deleted successfully!"
+                : "Product not found or already deleted.";
+        } catch (PDOException $e) {
+            $message = "Cannot delete this product because it may be linked to a sale.";
+        }
+    } else {
+        $message = "Invalid product ID.";
+    }
+
+    header("Location: product.php?message=" . urlencode($message));
+    exit;
+}
+
 // Add or update product
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $id = $_POST["id"] ?? "";
@@ -60,26 +82,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
 }
 
-// Delete product
-if (isset($_GET["delete"])) {
-    $id = filter_input(INPUT_GET, "delete", FILTER_VALIDATE_INT);
-
-    if ($id) {
-        try {
-            $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
-            $stmt->execute([$id]);
-            $message = "Product deleted successfully!";
-        } catch (PDOException $e) {
-            $message = "Cannot delete this product because it may be linked to a sale.";
-        }
-    } else {
-        $message = "Invalid product ID.";
-    }
-
-    header("Location: product.php?message=" . urlencode($message));
-    exit;
-}
-
 // Load product for editing
 $editProduct = null;
 
@@ -122,7 +124,7 @@ function peso($amount) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Management</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="sidebar.css?v=6">
+    <link rel="stylesheet" href="sidebar.css?v=18">
     
 </head>
 <style>
@@ -136,7 +138,7 @@ function peso($amount) {
 
     .panel h2 {
         margin-top: 0;
-        color: #172554;
+        color: #252525;
     }
 
     .product-form {
@@ -154,22 +156,22 @@ function peso($amount) {
     .form-group label {
         font-size: 14px;
         font-weight: 600;
-        color: #334155;
+        color: #3f3f3f;
     }
 
     .form-group input {
         width: 100%;
         box-sizing: border-box;
         padding: 11px 12px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #d4d4d4;
         border-radius: 7px;
         font-size: 14px;
     }
 
     .form-group input:focus,
     .search-form input:focus {
-        outline: 2px solid #93c5fd;
-        border-color: #2563eb;
+        outline: 2px solid #bebebe;
+        border-color: #606060;
     }
 
     .form-actions {
@@ -192,23 +194,23 @@ function peso($amount) {
     }
 
     .btn-primary {
-        background: #2563eb;
+        background: #606060;
         color: white;
     }
 
     .btn-secondary {
-        background: #e2e8f0;
-        color: #1e293b;
+        background: #e7e7e7;
+        color: #282828;
     }
 
     .btn-edit {
-        background: #dbeafe;
-        color: #1d4ed8;
+        background: #e8e8e8;
+        color: #4e4e4e;
     }
 
     .btn-delete {
-        background: #fee2e2;
-        color: #b91c1c;
+        background: #e8e8e8;
+        color: #3d3d3d;
     }
 
     .section-heading {
@@ -229,7 +231,7 @@ function peso($amount) {
     .search-form input {
         min-width: 220px;
         padding: 10px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #d4d4d4;
         border-radius: 6px;
     }
 
@@ -247,19 +249,19 @@ function peso($amount) {
     th,
     td {
         padding: 13px 12px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e7e7e7;
         text-align: left;
     }
 
     th {
-        background: #f1f5f9;
-        color: #334155;
+        background: #f4f4f4;
+        color: #3f3f3f;
         font-size: 13px;
     }
 
     td {
         font-size: 14px;
-        color: #475569;
+        color: #535353;
     }
 
     .badge {
@@ -271,18 +273,18 @@ function peso($amount) {
     }
 
     .badge.out {
-        background: #fee2e2;
-        color: #b91c1c;
+        background: #e8e8e8;
+        color: #3d3d3d;
     }
 
     .badge.low {
-        background: #fef3c7;
-        color: #92400e;
+        background: #f2f2f2;
+        color: #4e4e4e;
     }
 
     .badge.in {
-        background: #dcfce7;
-        color: #166534;
+        background: #f4f4f4;
+        color: #515151;
     }
 
     .action-buttons {
@@ -291,8 +293,8 @@ function peso($amount) {
     }
 
     .notice {
-        background: #dcfce7;
-        color: #166534;
+        background: #f4f4f4;
+        color: #515151;
         padding: 12px 16px;
         margin-bottom: 20px;
         border-radius: 8px;
@@ -320,7 +322,7 @@ function peso($amount) {
         position: fixed;
         top: 0;
         left: 0;
-        background: #0f172a;
+        background: #171717;
         color: #ffffff;
         padding: 25px 18px;
         box-sizing: border-box;
@@ -350,7 +352,7 @@ function peso($amount) {
         height: 36px;
         margin-right: 10px;
         border-radius: 9px;
-        background: #2563eb;
+        background: #606060;
         color: #ffffff;
         font-size: 23px;
         vertical-align: middle;
@@ -364,7 +366,7 @@ function peso($amount) {
         padding: 14px 16px;
         margin: 2px 0;
         border-radius: 9px;
-        color: #cbd5e1;
+        color: #d4d4d4;
         text-decoration: none;
         font-size: 15px;
         font-weight: 500;
@@ -403,22 +405,22 @@ function peso($amount) {
 
     /* Hover effect */
     .sidebar a:hover {
-        background: #1e293b;
+        background: #282828;
         color: #ffffff;
         transform: translateX(4px);
     }
 
     /* Active navigation link */
     .sidebar a.active {
-        background: #2563eb;
+        background: #606060;
         color: #ffffff;
         font-weight: 600;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(96, 96, 96, 0.25);
     }
 
     /* Keep active link blue on hover */
     .sidebar a.active:hover {
-        background: #1d4ed8;
+        background: #4e4e4e;
         transform: translateX(3px);
     }
 
@@ -427,19 +429,19 @@ function peso($amount) {
         padding: 30px;
         min-height: 100vh;
         box-sizing: border-box;
-        background: #f8fafc;
+        background: #fafafa;
     }
     .topbar {
     min-height: 95px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e5eaf2;
+    border-bottom: 1px solid #eaeaea;
     margin-bottom: 25px;
     }
     .topbar h1 {
         margin: 0 0 8px;
-        color: #0f172a;
+        color: #171717;
         font-size: 28px;
     }
 
@@ -452,7 +454,7 @@ function peso($amount) {
 
     .admin small {
         display: block;
-        color: #8995a8;
+        color: #949494;
         margin-top: 5px;
     }
 
@@ -472,9 +474,9 @@ function peso($amount) {
         border: none;
         min-height: 32px;
         padding: 7px 12px;
-        border: 1px solid #6478f5;
+        border: 1px solid #7d7d7d;
         border-radius: 7px;
-        background: #6478f5;
+        background: #7d7d7d;
         color: #fff;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 12px;
@@ -486,20 +488,20 @@ function peso($amount) {
     }
 
     .admin .logout-button:hover {
-        background: #4d5bd0;
+        background: #606060;
         color: #fff;
     }
 
     .admin .logout-button:focus-visible {
-        outline: 2px solid #2639a8;
+        outline: 2px solid #3d3d3d;
         outline-offset: 3px;
     }
     .avatar {
     width: 39px;
     height: 39px;
     border-radius: 50%;
-    background: #e0e7ff;
-    color: #3b4fc1;
+    background: #e7e7e7;
+    color: #535353;
     display: grid;
     place-items: center;
     font-weight: bold;
@@ -577,7 +579,7 @@ function peso($amount) {
             <a href="dashboard.php"><span>▦</span> Dashboard</a>
             <a href="product.php" class="active"><span>□</span> Products</a>
             <a href="suppliers.php"><span>♧</span> Suppliers</a>
-            <a href="sales.php"><span>↗</span> Sales</a>
+            <a href="sales.php"><span>↗&#xFE0E;</span> Sales</a>
             <a href="reports.php"><span>▤</span> Sales Reports</a>
         </nav>
         <div class="sidebar-footer">
@@ -594,7 +596,6 @@ function peso($amount) {
         </div>
 
         <div class="admin">
-                <div class="avatar">AD</div>
                 <div>
                     <strong><?= clean($adminName) ?></strong>
                     <small>Administrator</small>
@@ -730,10 +731,12 @@ function peso($amount) {
                                     Edit
                                 </a>
 
-                                <button type="button" class="btn-delete"
-                                        onclick="confirmDelete(<?= (int)$product["id"] ?>, '<?= clean($product["name"]) ?>')">
-                                    Delete
-                                </button>
+                                <form method="POST" action="product.php" class="delete-form"
+                                      onsubmit="return confirm('Delete this product? This action cannot be undone.');">
+                                    <input type="hidden" name="delete_product"
+                                           value="<?= (int)$product["id"] ?>">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
                             </td>
                         </tr>
                     <?php endforeach; ?>

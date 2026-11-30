@@ -64,7 +64,7 @@ function clean($value) {
     <title>StockWise | Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="sidebar.css?v=6">
+    <link rel="stylesheet" href="sidebar.css?v=18">
 </head>
 <style>
 * {
@@ -75,8 +75,8 @@ function clean($value) {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f5f7fb;
-    color: #1e293b;
+    background: #f7f7f7;
+    color: #282828;
 }
 
 .layout {
@@ -87,7 +87,7 @@ body {
 /* SIDEBAR */
 .sidebar {
     width: 250px;
-    background: #111c3b;
+    background: #1c1c1c;
     color: white;
     padding: 25px 16px;
     display: flex;
@@ -103,7 +103,7 @@ body {
 }
 
 .brand-icon {
-    background: #586df0;
+    background: #727272;
     padding: 11px 14px;
     border-radius: 10px;
     font-size: 22px;
@@ -118,7 +118,7 @@ body {
     display: block;
     margin-top: 5px;
     font-size: 9px;
-    color: #9ba9c9;
+    color: #a8a8a8;
     letter-spacing: 1px;
 }
 
@@ -126,7 +126,7 @@ body {
 .eyebrow {
     font-size: 10px;
     letter-spacing: 1.5px;
-    color: #98a6c5;
+    color: #a5a5a5;
     margin-bottom: 14px;
     font-weight: bold;
 }
@@ -140,7 +140,7 @@ body {
     display: flex;
     gap: 13px;
     align-items: center;
-    color: #bdc8df;
+    color: #c7c7c7;
     padding: 13px;
     text-decoration: none;
     border-radius: 9px;
@@ -149,18 +149,18 @@ body {
 
 .navigation a:hover,
 .navigation a.active {
-    background: #29375d;
+    background: #373737;
     color: white;
 }
 
 .navigation a.active {
-    border-left: 3px solid #8293ff;
+    border-left: 3px solid #979797;
 }
 
 .sidebar-footer {
     margin-top: auto;
     padding-top: 22px;
-    border-top: 1px solid #2b3757;
+    border-top: 1px solid #373737;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -169,7 +169,7 @@ body {
 
 .sidebar-footer small {
     display: block;
-    color: #9ba9c9;
+    color: #a8a8a8;
     margin-top: 5px;
 }
 
@@ -177,7 +177,7 @@ body {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #34d399;
+    background: #adadad;
 }
 
 /* MAIN CONTENT */
@@ -192,12 +192,12 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e5eaf2;
+    border-bottom: 1px solid #eaeaea;
     margin-bottom: 25px;
 }
 
 .eyebrow {
-    color: #7e8ba2;
+    color: #8a8a8a;
     margin-bottom: 7px;
 }
 
@@ -214,7 +214,7 @@ body {
 
 .admin small {
     display: block;
-    color: #8995a8;
+    color: #949494;
     margin-top: 5px;
 }
 
@@ -228,9 +228,9 @@ body {
 .admin .logout-button {
     min-height: 32px;
     padding: 7px 12px;
-    border: 1px solid #6478f5;
+    border: 1px solid #7d7d7d;
     border-radius: 7px;
-    background: #6478f5;
+    background: #7d7d7d;
     color: #fff;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
@@ -240,7 +240,7 @@ body {
 }
 
 .admin .logout-button:hover {
-    background: #4d5bd0;
+    background: #606060;
     color: #fff;
 }
 
@@ -248,8 +248,8 @@ body {
     width: 39px;
     height: 39px;
     border-radius: 50%;
-    background: #e0e7ff;
-    color: #3b4fc1;
+    background: #e7e7e7;
+    color: #535353;
     display: grid;
     place-items: center;
     font-weight: bold;
@@ -257,7 +257,7 @@ body {
 
 /* WELCOME BANNER */
 .welcome {
-    background: linear-gradient(120deg, #243b83, #6478f5);
+    background: linear-gradient(120deg, #3b3b3b, #7d7d7d);
     padding: 28px;
     border-radius: 16px;
     color: white;
@@ -269,7 +269,7 @@ body {
 }
 
 .welcome p {
-    color: #c6d1ff;
+    color: #d2d2d2;
     font-size: 10px;
     letter-spacing: 1.5px;
     margin-bottom: 10px;
@@ -282,7 +282,7 @@ body {
 
 .welcome span {
     font-size: 12px;
-    color: #e0e7ff;
+    color: #e7e7e7;
 }
 
 .button {
@@ -297,7 +297,7 @@ body {
 }
 
 .light-button {
-    color: #3047b6;
+    color: #4a4a4a;
     background: white;
     white-space: nowrap;
 }
@@ -312,7 +312,7 @@ body {
 
 .stat-card {
     background: white;
-    border: 1px solid #e8edf4;
+    border: 1px solid #ececec;
     padding: 20px;
     border-radius: 14px;
     min-width: 0;
@@ -323,7 +323,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    color: #718096;
+    color: #7e7e7e;
     font-size: 12px;
 }
 
@@ -338,23 +338,23 @@ body {
 }
 
 .purple {
-    background: #eeeaff;
-    color: #7660dc;
+    background: #ececec;
+    color: #6e6e6e;
 }
 
 .blue {
-    background: #e8efff;
-    color: #4b6ee8;
+    background: #efefef;
+    color: #6f6f6f;
 }
 
 .green {
-    background: #e2f8ef;
-    color: #159b72;
+    background: #f3f3f3;
+    color: #7c7c7c;
 }
 
 .orange {
-    background: #fff0dd;
-    color: #d68a1c;
+    background: #f2f2f2;
+    color: #929292;
 }
 
 .stat-card h2 {
@@ -368,7 +368,7 @@ body {
 }
 
 .stat-card p {
-    color: #8a96a9;
+    color: #959595;
     font-size: 11px;
 }
 
@@ -382,7 +382,7 @@ body {
 
 .panel {
     background: white;
-    border: 1px solid #e8edf4;
+    border: 1px solid #ececec;
     border-radius: 14px;
     padding: 21px;
     min-width: 0;
@@ -402,13 +402,13 @@ body {
 }
 
 .panel-header p {
-    color: #8a96a9;
+    color: #959595;
     font-size: 11px;
 }
 
 .panel-header > a {
     text-decoration: none;
-    color: #5268e8;
+    color: #6d6d6d;
     font-size: 11px;
     font-weight: bold;
     white-space: nowrap;
@@ -428,8 +428,8 @@ table {
 }
 
 th {
-    background: #f8fafc;
-    color: #8792a5;
+    background: #fafafa;
+    color: #919191;
     text-align: left;
     font-size: 10px;
     padding: 13px 10px;
@@ -437,23 +437,23 @@ th {
 
 td {
     padding: 15px 10px;
-    border-bottom: 1px solid #edf0f5;
-    color: #667286;
+    border-bottom: 1px solid #f0f0f0;
+    color: #717171;
 }
 
 td strong {
-    color: #26334b;
+    color: #323232;
 }
 
 .amount {
     font-weight: bold;
-    color: #26334b;
+    color: #323232;
 }
 
 .empty {
     text-align: center;
     padding: 25px;
-    color: #9aa4b4;
+    color: #a3a3a3;
     font-size: 12px;
 }
 
@@ -461,8 +461,8 @@ td strong {
 .alert-count {
     padding: 6px 9px;
     border-radius: 7px;
-    background: #fff1e8;
-    color: #d97706;
+    background: #f3f3f3;
+    color: #848484;
     font-weight: bold;
 }
 
@@ -485,8 +485,8 @@ td strong {
     width: 35px;
     height: 35px;
     border-radius: 9px;
-    background: #f1f3ff;
-    color: #6574e9;
+    background: #f3f3f3;
+    color: #797979;
 }
 
 .product-details {
@@ -502,7 +502,7 @@ td strong {
 
 .product-details small {
     display: block;
-    color: #96a0b0;
+    color: #9f9f9f;
     margin-top: 5px;
     font-size: 10px;
 }
@@ -516,18 +516,18 @@ td strong {
 }
 
 .badge.low {
-    background: #fff3df;
-    color: #b7791f;
+    background: #f4f4f4;
+    color: #808080;
 }
 
 .badge.out {
-    background: #ffe8e8;
-    color: #c24141;
+    background: #ededed;
+    color: #5c5c5c;
 }
 
 .outline-button {
-    border: 1px solid #dce3ee;
-    color: #344256;
+    border: 1px solid #e2e2e2;
+    color: #404040;
     background: white;
 }
 
@@ -540,7 +540,7 @@ footer {
     justify-content: space-between;
     gap: 12px;
     padding: 12px 0 25px;
-    color: #9aa4b4;
+    color: #a3a3a3;
     font-size: 10px;
 }
 
@@ -659,7 +659,7 @@ footer {
             </a>
 
             <a href="sales.php">
-                <span>↗</span> Sales
+                <span>↗&#xFE0E;</span> Sales
             </a>
 
             <a href="reports.php">
@@ -687,7 +687,6 @@ footer {
             </div>
 
             <div class="admin">
-                <div class="avatar">AD</div>
                 <div>
                     <strong><?= clean($adminName) ?></strong>
                     <small>Administrator</small>
@@ -708,9 +707,6 @@ footer {
                 </span>
             </div>
 
-            <a href="sales.php" class="button light-button">
-                + Record a Sale
-            </a>
         </section>
 
         <!-- STATISTICS CARDS -->

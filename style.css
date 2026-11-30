@@ -9,7 +9,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #5965e8;
+    background: #6c6c6c;
     font-family: Arial, Helvetica, sans-serif;
     padding: 20px;
 }
@@ -60,7 +60,7 @@ form span {
 
 .form-message {
     margin: -8px 0 8px;
-    color: #b42318;
+    color: #414141;
     font-size: 12px;
 }
 
@@ -76,7 +76,7 @@ input {
 }
 
 input:focus {
-    box-shadow: 0 0 0 1px #6875e8;
+    box-shadow: 0 0 0 1px #7b7b7b;
 }
 
 form > a {
@@ -90,7 +90,7 @@ button {
     border: none;
     border-radius: 22px;
     padding: 12px 35px;
-    background: #6978df;
+    background: #7c7c7c;
     color: white;
     font-size: 11px;
     font-weight: bold;
@@ -100,7 +100,7 @@ button {
 }
 
 button:hover {
-    background: #4d5bd0;
+    background: #606060;
 }
 
 button:active {
@@ -109,7 +109,7 @@ button:active {
 
 button:focus-visible,
 a:focus-visible {
-    outline: 2px solid #2639a8;
+    outline: 2px solid #3d3d3d;
     outline-offset: 3px;
 }
 
@@ -199,7 +199,7 @@ a:focus-visible {
 
 /* Animated page background */
 body {
-    background: linear-gradient(-45deg, #4d5bd0, #6978df, #8797ff, #5965e8);
+    background: linear-gradient(-45deg, #606060, #7c7c7c, #9b9b9b, #6c6c6c);
     background-size: 300% 300%;
     animation: backgroundFlow 14s ease infinite;
 }
@@ -268,13 +268,13 @@ input {
 }
 
 input:hover {
-    background: #f3f3f8;
+    background: #f3f3f3;
 }
 
 input:focus {
     background: #fff;
-    border-color: #6978df;
-    box-shadow: 0 0 0 3px rgba(105, 120, 223, 0.16);
+    border-color: #7c7c7c;
+    box-shadow: 0 0 0 3px rgba(124, 124, 124, 0.16);
     transform: translateY(-1px);
 }
 
@@ -289,7 +289,7 @@ button {
 
 button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 7px 16px rgba(62, 75, 180, 0.2);
+    box-shadow: 0 7px 16px rgba(80, 80, 80, 0.2);
 }
 
 button:active {
@@ -332,5 +332,73 @@ button:active {
     button {
         transition-duration: 0.01ms !important;
         transition-delay: 0ms !important;
+    }
+}
+
+/* Sign-in page palette */
+body,
+body * {
+    color: #111111 !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border-color: #e4e4e4 !important;
+    outline-color: #111111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+body {
+    color-scheme: light;
+    background: #f7f7f7 !important;
+    animation: none !important;
+}
+
+::selection {
+    color: #ffffff;
+    background: #111111;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #6b6b6b !important;
+    opacity: 1 !important;
+}
+
+input,
+select,
+textarea {
+    accent-color: #111111 !important;
+}
+
+.container {
+    border: 1px solid #e4e4e4 !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+form span,
+.form-message,
+form > a {
+    color: #6b6b6b !important;
+}
+
+button {
+    color: #ffffff !important;
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+}
+
+button:hover {
+    color: #ffffff !important;
+    background-color: #2b2b2b !important;
+}
+
+@media (max-width: 600px) {
+    .container button {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 12px 16px;
+        font-size: 14px;
     }
 }
