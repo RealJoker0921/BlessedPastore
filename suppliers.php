@@ -586,7 +586,7 @@ function clean($value) {
 <div class="layout">
     <aside class="sidebar">
         <div class="brand">
-            <div class="brand-icon">S</div>
+            <div class="brand-icon">B</div>
             <div>
                 <h2>Blessed Pastore Sari-sari Store</h2>
                 <small>PRODUCT MANAGEMENT</small>
