@@ -124,9 +124,6 @@ function clean($value) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Supplier Management | ProductMS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="sidebar.css?v=18">
-    
-</head>
 <style>
     /* Main page heading */
     .topbar {
@@ -138,20 +135,20 @@ function clean($value) {
 
     .topbar h1 {
         margin: 0 0 8px;
-        color: #171717;
+        color: #0f172a;
         font-size: 28px;
     }
 
     .topbar p {
         margin: 0;
-        color: #727272;
+        color: #64748b;
     }
     .topbar {
     min-height: 95px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #eaeaea;
+    border-bottom: 1px solid #e5eaf2;
     margin-bottom: 25px;
     }
     .admin {
@@ -163,7 +160,7 @@ function clean($value) {
 
     .admin small {
         display: block;
-        color: #949494;
+        color: #8995a8;
         margin-top: 5px;
     }
 
@@ -175,54 +172,51 @@ function clean($value) {
     }
 
     .admin .logout-button {
-        min-height: 32px;
-        padding: 7px 12px;
-        border: 1px solid #7d7d7d;
-        border-radius: 7px;
-        background: #7d7d7d;
-        color: #fff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 12px;
-        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+        border: none;
+        border-radius: 22px;
+        padding: 0;
+        background: transparent;
+        color: #6478f5;
+        font-size: 11px;
+        font-weight: bold;
         letter-spacing: 0;
-        line-height: 1;
         cursor: pointer;
-        transition: background 0.2s ease;
+        transition: transform 0.25s ease,
+                    background 0.25s ease,
+                    box-shadow 0.25s ease;
     }
 
     .admin .logout-button:hover {
-        background: #606060;
-        color: #fff;
+        background: transparent;
+        color: #243b83;
+        text-decoration: underline;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(62, 75, 180, 0.2);
+    }
+
+    .admin .logout-button:active {
+        transform: translateY(0) scale(0.96);
+        box-shadow: none;
     }
 
     .admin .logout-button:focus-visible {
-        outline: 2px solid #3d3d3d;
+        outline: 2px solid #2639a8;
         outline-offset: 3px;
     }
-    .avatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 50%;
-    background: #e7e7e7;
-    color: #535353;
-    display: grid;
-    place-items: center;
-    font-weight: bold;
-    }
-    
-
     /* Supplier form and list panels */
     .panel {
         background: #ffffff;
         padding: 24px;
         margin-bottom: 24px;
         border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(23, 23, 23, 0.05);
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
     }
 
     .panel h2 {
         margin: 0 0 20px;
-        color: #252525;
+        color: #172554;
         font-size: 20px;
     }
 
@@ -242,22 +236,22 @@ function clean($value) {
     .form-group label {
         font-size: 14px;
         font-weight: 600;
-        color: #3f3f3f;
+        color: #334155;
     }
 
     .form-group input {
         width: 100%;
         box-sizing: border-box;
         padding: 11px 12px;
-        border: 1px solid #d4d4d4;
+        border: 1px solid #cbd5e1;
         border-radius: 7px;
         font-size: 14px;
     }
 
     .form-group input:focus,
     .search-form input:focus {
-        outline: 2px solid #bebebe;
-        border-color: #606060;
+        outline: 2px solid #93c5fd;
+        border-color: #2563eb;
     }
 
     .form-actions {
@@ -282,31 +276,31 @@ function clean($value) {
     }
 
     .btn-primary {
-        background: #606060;
+        background: #2563eb;
         color: #ffffff;
     }
 
     .btn-primary:hover {
-        background: #4e4e4e;
+        background: #1d4ed8;
     }
 
     .btn-secondary {
-        background: #e7e7e7;
-        color: #282828;
+        background: #e2e8f0;
+        color: #1e293b;
     }
 
     .btn-edit {
-        background: #e8e8e8;
-        color: #4e4e4e;
+        background: #dbeafe;
+        color: #1d4ed8;
     }
 
     .btn-delete {
-        background: #e8e8e8;
-        color: #3d3d3d;
+        background: #fee2e2;
+        color: #b91c1c;
     }
 
     .btn-delete:hover {
-        background: #d5d5d5;
+        background: #fecaca;
     }
 
     /* Search and table */
@@ -332,7 +326,7 @@ function clean($value) {
     .search-form input {
         min-width: 220px;
         padding: 10px;
-        border: 1px solid #d4d4d4;
+        border: 1px solid #cbd5e1;
         border-radius: 6px;
     }
 
@@ -350,23 +344,23 @@ function clean($value) {
     th,
     td {
         padding: 13px 12px;
-        border-bottom: 1px solid #e7e7e7;
+        border-bottom: 1px solid #e2e8f0;
         text-align: left;
     }
 
     th {
-        background: #f4f4f4;
-        color: #3f3f3f;
+        background: #f1f5f9;
+        color: #334155;
         font-size: 13px;
     }
 
     td {
-        color: #535353;
+        color: #475569;
         font-size: 14px;
     }
 
     tbody tr:hover {
-        background: #fafafa;
+        background: #f8fafc;
     }
 
     .action-buttons {
@@ -376,8 +370,8 @@ function clean($value) {
 
     /* Feedback message */
     .notice {
-        background: #f4f4f4;
-        color: #515151;
+        background: #dcfce7;
+        color: #166534;
         padding: 12px 16px;
         margin-bottom: 20px;
         border-radius: 8px;
@@ -415,13 +409,12 @@ function clean($value) {
         position: fixed;
         top: 0;
         left: 0;
-        background: #171717;
+        background: #0f172a;
         color: #ffffff;
         padding: 25px 18px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 10px;
         box-shadow: 4px 0 15px rgba(0, 0, 0, 0.12);
         z-index: 1000;
     }
@@ -445,7 +438,7 @@ function clean($value) {
         height: 36px;
         margin-right: 10px;
         border-radius: 9px;
-        background: #606060;
+        background: #2563eb;
         color: #ffffff;
         font-size: 23px;
         vertical-align: middle;
@@ -457,9 +450,8 @@ function clean($value) {
         align-items: center;
         gap: 12px;
         padding: 14px 16px;
-        margin: 2px 0;
         border-radius: 9px;
-        color: #d4d4d4;
+        color: #cbd5e1;
         text-decoration: none;
         font-size: 15px;
         font-weight: 500;
@@ -498,22 +490,22 @@ function clean($value) {
 
     /* Hover effect */
     .sidebar a:hover {
-        background: #282828;
+        background: #1e293b;
         color: #ffffff;
         transform: translateX(4px);
     }
 
     /* Active navigation link */
     .sidebar a.active {
-        background: #606060;
+        background: #2563eb;
         color: #ffffff;
         font-weight: 600;
-        box-shadow: 0 4px 12px rgba(96, 96, 96, 0.25);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     /* Keep active link blue on hover */
     .sidebar a.active:hover {
-        background: #4e4e4e;
+        background: #1d4ed8;
         transform: translateX(3px);
     }
 
@@ -522,7 +514,7 @@ function clean($value) {
         padding: 30px;
         min-height: 100vh;
         box-sizing: border-box;
-        background: #fafafa;
+        background: #f8fafc;
     }
 
     /* Responsive design */
@@ -581,6 +573,9 @@ function clean($value) {
         }
     }
 </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css?v=202612040011">
+</head>
 <body>
 
 <div class="layout">
@@ -594,11 +589,11 @@ function clean($value) {
         </div>
         <p class="menu-title">WORKSPACE</p>
         <nav class="navigation">
-            <a href="dashboard.php"><span>▦</span> Dashboard</a>
-            <a href="product.php"><span>□</span> Products</a>
-            <a href="suppliers.php" class="active"><span>♧</span> Suppliers</a>
-            <a href="sales.php"><span>↗&#xFE0E;</span> Sales</a>
-            <a href="reports.php"><span>▤</span> Sales Reports</a>
+            <a href="dashboard.php"><span aria-hidden="true"><i class="bi bi-speedometer2"></i></span> Dashboard</a>
+            <a href="product.php"><span aria-hidden="true"><i class="bi bi-box-seam"></i></span> Products</a>
+            <a href="suppliers.php" class="active"><span aria-hidden="true"><i class="bi bi-truck"></i></span> Suppliers</a>
+            <a href="sales.php"><span aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span> Sales</a>
+            <a href="reports.php"><span aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span> Sales Reports</a>
         </nav>
         <div class="sidebar-footer">
             <span class="online-dot"></span>

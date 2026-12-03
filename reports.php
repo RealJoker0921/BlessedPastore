@@ -88,8 +88,6 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reports | ProductMS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="sidebar.css?v=18">
-</head>
 <style>
     *{
     box-sizing: border-box;
@@ -99,8 +97,8 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     body {
         font-family: Arial, Helvetica, sans-serif;
-        background: #f7f7f7;
-        color: #282828;
+        background: #f5f7fb;
+        color: #1e293b;
     }
 
     .layout {
@@ -111,7 +109,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     /* SIDEBAR */
     .sidebar {
         width: 250px;
-        background: #1c1c1c;
+        background: #111c3b;
         color: white;
         padding: 25px 16px;
         display: flex;
@@ -127,7 +125,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .brand-icon {
-        background: #727272;
+        background: #586df0;
         padding: 11px 14px;
         border-radius: 10px;
         font-size: 22px;
@@ -142,7 +140,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         display: block;
         margin-top: 5px;
         font-size: 9px;
-        color: #a8a8a8;
+        color: #9ba9c9;
         letter-spacing: 1px;
     }
 
@@ -150,7 +148,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     .eyebrow {
         font-size: 10px;
         letter-spacing: 1.5px;
-        color: #a5a5a5;
+        color: #98a6c5;
         margin-bottom: 14px;
         font-weight: bold;
     }
@@ -164,7 +162,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         display: flex;
         gap: 13px;
         align-items: center;
-        color: #c7c7c7;
+        color: #bdc8df;
         padding: 13px;
         text-decoration: none;
         border-radius: 9px;
@@ -173,18 +171,18 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .navigation a:hover,
     .navigation a.active {
-        background: #373737;
+        background: #29375d;
         color: white;
     }
 
     .navigation a.active {
-        border-left: 3px solid #979797;
+        border-left: 3px solid #8293ff;
     }
 
     .sidebar-footer {
         margin-top: auto;
         padding-top: 22px;
-        border-top: 1px solid #373737;
+        border-top: 1px solid #2b3757;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -193,7 +191,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .sidebar-footer small {
         display: block;
-        color: #a8a8a8;
+        color: #9ba9c9;
         margin-top: 5px;
     }
 
@@ -201,7 +199,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         width: 9px;
         height: 9px;
         border-radius: 50%;
-        background: #adadad;
+        background: #34d399;
     }
 
     /* MAIN CONTENT */
@@ -216,12 +214,12 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid #eaeaea;
+        border-bottom: 1px solid #e5eaf2;
         margin-bottom: 25px;
     }
 
     .eyebrow {
-        color: #8a8a8a;
+        color: #7e8ba2;
         margin-bottom: 7px;
     }
 
@@ -238,7 +236,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .admin small {
         display: block;
-        color: #949494;
+        color: #8995a8;
         margin-top: 5px;
     }
 
@@ -254,45 +252,42 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .admin .logout-button {
-        min-height: 32px;
-        padding: 7px 12px;
-        border: 1px solid #7d7d7d;
-        border-radius: 7px;
-        background: #7d7d7d;
-        color: #fff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 12px;
-        font-weight: 700;
+        position: relative;
+        overflow: hidden;
+        border: none;
+        border-radius: 22px;
+        padding: 0;
+        background: transparent;
+        color: #6478f5;
+        font-size: 11px;
+        font-weight: bold;
         letter-spacing: 0;
-        line-height: 1;
         cursor: pointer;
-        transition: background 0.2s ease;
+        transition: transform 0.25s ease, background 0.25s ease,
+                    box-shadow 0.25s ease;
     }
 
     .admin .logout-button:hover {
-        background: #606060;
-        color: #fff;
+        background: transparent;
+        color: #243b83;
+        text-decoration: underline;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(62, 75, 180, 0.2);
+    }
+
+    .admin .logout-button:active {
+        transform: translateY(0) scale(0.96);
+        box-shadow: none;
     }
 
     .admin .logout-button:focus-visible {
-        outline: 2px solid #3d3d3d;
+        outline: 2px solid #2639a8;
         outline-offset: 3px;
-    }
-
-    .avatar {
-        width: 39px;
-        height: 39px;
-        border-radius: 50%;
-        background: #e7e7e7;
-        color: #535353;
-        display: grid;
-        place-items: center;
-        font-weight: bold;
     }
 
     /* WELCOME BANNER */
     .welcome {
-        background: linear-gradient(120deg, #3b3b3b, #7d7d7d);
+        background: linear-gradient(120deg, #243b83, #6478f5);
         padding: 28px;
         border-radius: 16px;
         color: white;
@@ -304,7 +299,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .welcome p {
-        color: #d2d2d2;
+        color: #c6d1ff;
         font-size: 10px;
         letter-spacing: 1.5px;
         margin-bottom: 10px;
@@ -317,7 +312,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .welcome span {
         font-size: 12px;
-        color: #e7e7e7;
+        color: #e0e7ff;
     }
 
     .button {
@@ -332,7 +327,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .light-button {
-        color: #4a4a4a;
+        color: #3047b6;
         background: white;
         white-space: nowrap;
     }
@@ -347,7 +342,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .stat-card {
         background: white;
-        border: 1px solid #ececec;
+        border: 1px solid #e8edf4;
         padding: 20px;
         border-radius: 14px;
         min-width: 0;
@@ -358,7 +353,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         justify-content: space-between;
         align-items: center;
         gap: 8px;
-        color: #7e7e7e;
+        color: #718096;
         font-size: 12px;
     }
 
@@ -373,23 +368,23 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .purple {
-        background: #ececec;
-        color: #6e6e6e;
+        background: #eeeaff;
+        color: #7660dc;
     }
 
     .blue {
-        background: #efefef;
-        color: #6f6f6f;
+        background: #e8efff;
+        color: #4b6ee8;
     }
 
     .green {
-        background: #f3f3f3;
-        color: #7c7c7c;
+        background: #e2f8ef;
+        color: #159b72;
     }
 
     .orange {
-        background: #f2f2f2;
-        color: #929292;
+        background: #fff0dd;
+        color: #d68a1c;
     }
 
     .stat-card h2 {
@@ -403,7 +398,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .stat-card p {
-        color: #959595;
+        color: #8a96a9;
         font-size: 11px;
     }
 
@@ -417,7 +412,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .panel {
         background: white;
-        border: 1px solid #ececec;
+        border: 1px solid #e8edf4;
         border-radius: 14px;
         padding: 21px;
         min-width: 0;
@@ -437,13 +432,13 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .panel-header p {
-        color: #959595;
+        color: #8a96a9;
         font-size: 11px;
     }
 
     .panel-header > a {
         text-decoration: none;
-        color: #6d6d6d;
+        color: #5268e8;
         font-size: 11px;
         font-weight: bold;
         white-space: nowrap;
@@ -463,8 +458,8 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     th {
-        background: #fafafa;
-        color: #919191;
+        background: #f8fafc;
+        color: #8792a5;
         text-align: left;
         font-size: 10px;
         padding: 13px 10px;
@@ -472,23 +467,23 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     td {
         padding: 15px 10px;
-        border-bottom: 1px solid #f0f0f0;
-        color: #717171;
+        border-bottom: 1px solid #edf0f5;
+        color: #667286;
     }
 
     td strong {
-        color: #323232;
+        color: #26334b;
     }
 
     .amount {
         font-weight: bold;
-        color: #323232;
+        color: #26334b;
     }
 
     .empty {
         text-align: center;
         padding: 25px;
-        color: #a3a3a3;
+        color: #9aa4b4;
         font-size: 12px;
     }
 
@@ -496,8 +491,8 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     .alert-count {
         padding: 6px 9px;
         border-radius: 7px;
-        background: #f3f3f3;
-        color: #848484;
+        background: #fff1e8;
+        color: #d97706;
         font-weight: bold;
     }
 
@@ -520,8 +515,8 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         width: 35px;
         height: 35px;
         border-radius: 9px;
-        background: #f3f3f3;
-        color: #797979;
+        background: #f1f3ff;
+        color: #6574e9;
     }
 
     .product-details {
@@ -537,7 +532,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     .product-details small {
         display: block;
-        color: #9f9f9f;
+        color: #96a0b0;
         margin-top: 5px;
         font-size: 10px;
     }
@@ -551,18 +546,18 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .badge.low {
-        background: #f4f4f4;
-        color: #808080;
+        background: #fff3df;
+        color: #b7791f;
     }
 
     .badge.out {
-        background: #ededed;
-        color: #5c5c5c;
+        background: #ffe8e8;
+        color: #c24141;
     }
 
     .outline-button {
-        border: 1px solid #e2e2e2;
-        color: #404040;
+        border: 1px solid #dce3ee;
+        color: #344256;
         background: white;
     }
 
@@ -575,7 +570,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         justify-content: space-between;
         gap: 12px;
         padding: 12px 0 25px;
-        color: #a3a3a3;
+        color: #9aa4b4;
         font-size: 10px;
     }
 
@@ -674,19 +669,19 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         background: #ffffff;
         padding: 24px;
         border-radius: 12px;
-        border-left: 4px solid #606060;
-        box-shadow: 0 4px 15px rgba(23, 23, 23, 0.05);
+        border-left: 4px solid #2563eb;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
     }
 
     .stat-card p {
         margin: 0 0 12px;
-        color: #727272;
+        color: #64748b;
         font-size: 14px;
     }
 
     .stat-card h2 {
         margin: 0;
-        color: #171717;
+        color: #0f172a;
         font-size: 25px;
         overflow-wrap: anywhere;
     }
@@ -705,22 +700,22 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         box-sizing: border-box;
         width: 100%;
         padding: 12px;
-        border: 1px solid #d4d4d4;
+        border: 1px solid #cbd5e1;
         border-radius: 7px;
         background: #ffffff;
-        color: #171717;
+        color: #0f172a;
         font-size: 14px;
     }
 
     .sale-form select:focus,
     .sale-form input:focus,
     .report-filter input:focus {
-        outline: 2px solid #bebebe;
-        border-color: #606060;
+        outline: 2px solid #93c5fd;
+        border-color: #2563eb;
     }
 
     .sale-form small {
-        color: #727272;
+        color: #64748b;
         margin-top: 5px;
     }
 
@@ -729,10 +724,10 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #f5f5f5;
+        background: #eff6ff;
         padding: 18px;
         border-radius: 8px;
-        color: #414141;
+        color: #1e40af;
     }
 
     .sale-total strong {
@@ -760,7 +755,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         border: none;
         border-radius: 22px;
         padding: 12px 35px;
-        background: #7c7c7c;
+        background: #6978df;
         color: white;
         font-size: 11px;
         font-weight: bold;
@@ -771,9 +766,9 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .report-filter button:hover {
-        background: #606060;
+        background: #4d5bd0;
         transform: translateY(-2px);
-        box-shadow: 0 7px 16px rgba(80, 80, 80, 0.2);
+        box-shadow: 0 7px 16px rgba(62, 75, 180, 0.2);
     }
 
     .report-filter button:active {
@@ -782,7 +777,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     .report-filter button:focus-visible {
-        outline: 2px solid #3d3d3d;
+        outline: 2px solid #2639a8;
         outline-offset: 3px;
     }
 
@@ -848,13 +843,12 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         position: fixed;
         top: 0;
         left: 0;
-        background: #171717;
+        background: #0f172a;
         color: #ffffff;
         padding: 25px 18px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 10px;
         box-shadow: 4px 0 15px rgba(0, 0, 0, 0.12);
         z-index: 1000;
     }
@@ -877,7 +871,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         height: 36px;
         margin-right: 10px;
         border-radius: 9px;
-        background: #606060;
+        background: #2563eb;
         color: #ffffff;
         font-size: 23px;
         vertical-align: middle;
@@ -888,9 +882,8 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         align-items: center;
         gap: 12px;
         padding: 14px 16px;
-        margin: 2px 0;
         border-radius: 9px;
-        color: #d4d4d4;
+        color: #cbd5e1;
         text-decoration: none;
         font-size: 15px;
         font-weight: 500;
@@ -911,20 +904,20 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     .sidebar a[href="reports.php"]::before { content: "?"; }
 
     .sidebar a:hover {
-        background: #282828;
+        background: #1e293b;
         color: #ffffff;
         transform: translateX(4px);
     }
 
     .sidebar a.active {
-        background: #606060;
+        background: #2563eb;
         color: #ffffff;
         font-weight: 600;
-        box-shadow: 0 4px 12px rgba(96, 96, 96, 0.25);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
     .sidebar a.active:hover {
-        background: #4e4e4e;
+        background: #1d4ed8;
         transform: translateX(3px);
     }
 
@@ -932,7 +925,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         padding: 30px;
         min-height: 100vh;
         box-sizing: border-box;
-        background: #fafafa;
+        background: #f8fafc;
     }
 
     @media (max-width: 768px) {
@@ -986,6 +979,9 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
     }
 </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css?v=202612040011">
+</head>
 <body>
 
 <div class="layout">
@@ -999,11 +995,11 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
         <p class="menu-title">WORKSPACE</p>
         <nav class="navigation">
-            <a href="dashboard.php"><span>▦</span> Dashboard</a>
-            <a href="product.php"><span>□</span> Products</a>
-            <a href="suppliers.php"><span>♧</span> Suppliers</a>
-            <a href="sales.php"><span>↗&#xFE0E;</span> Sales</a>
-            <a href="reports.php" class="active"><span>▤</span> Sales Reports</a>
+            <a href="dashboard.php"><span aria-hidden="true"><i class="bi bi-speedometer2"></i></span> Dashboard</a>
+            <a href="product.php"><span aria-hidden="true"><i class="bi bi-box-seam"></i></span> Products</a>
+            <a href="suppliers.php"><span aria-hidden="true"><i class="bi bi-truck"></i></span> Suppliers</a>
+            <a href="sales.php"><span aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span> Sales</a>
+            <a href="reports.php" class="active"><span aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span> Sales Reports</a>
         </nav>
         <div class="sidebar-footer">
             <span class="online-dot"></span>
@@ -1029,7 +1025,7 @@ $dailySales = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
     </header>
 
-    <section class="panel report-filter-panel">
+    <section class="panel">
         <h2>Filter Report Period</h2>
 
         <form method="GET" action="reports.php" class="report-filter">

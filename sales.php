@@ -9,6 +9,8 @@ if (!isset($_SESSION["user_id"], $_SESSION["user_name"])) {
 require 'dbcon.php';
 
 $adminName = $_SESSION["user_name"];
+$activePage = "sales";
+$pageTitle = "Sales Management";
 
 function clean($value) {
     return htmlspecialchars((string)($value ?? ""), ENT_QUOTES, "UTF-8");
@@ -212,9 +214,8 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sales Management | ProductMS</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="sidebar.css?v=18">
+
     <script src="script.js" defer></script>
-</head>
 <style>
      *{
     box-sizing: border-box;
@@ -391,17 +392,6 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
     .admin .logout-button:hover {
         background: #606060;
         color: #fff;
-    }
-
-    .avatar {
-        width: 39px;
-        height: 39px;
-        border-radius: 50%;
-        background: #e7e7e7;
-        color: #535353;
-        display: grid;
-        place-items: center;
-        font-weight: bold;
     }
 
     /* WELCOME BANNER */
@@ -1029,7 +1019,6 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 10px;
         box-shadow: 4px 0 15px rgba(0, 0, 0, 0.12);
         z-index: 1000;
     }
@@ -1063,7 +1052,6 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         align-items: center;
         gap: 12px;
         padding: 14px 16px;
-        margin: 2px 0;
         border-radius: 9px;
         color: #d4d4d4;
         text-decoration: none;
@@ -1161,6 +1149,9 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
     }
 </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css?v=202612040011">
+</head>
 <body>
 
 <div class="layout">
@@ -1174,11 +1165,11 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
         <p class="menu-title">WORKSPACE</p>
         <nav class="navigation">
-            <a href="dashboard.php"><span>▦</span> Dashboard</a>
-            <a href="product.php"><span>□</span> Products</a>
-            <a href="suppliers.php"><span>♧</span> Suppliers</a>
-            <a href="sales.php" class="active"><span>↗&#xFE0E;</span> Sales</a>
-            <a href="reports.php"><span>▤</span> Sales Reports</a>
+            <a href="dashboard.php"><span aria-hidden="true"><i class="bi bi-speedometer2"></i></span> Dashboard</a>
+            <a href="product.php"><span aria-hidden="true"><i class="bi bi-box-seam"></i></span> Products</a>
+            <a href="suppliers.php"><span aria-hidden="true"><i class="bi bi-truck"></i></span> Suppliers</a>
+            <a href="sales.php" class="active"><span aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span> Sales</a>
+            <a href="reports.php"><span aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span> Sales Reports</a>
         </nav>
         <div class="sidebar-footer">
             <span class="online-dot"></span>
@@ -1192,16 +1183,15 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <h1>Sales Management</h1>
             <p>Record transactions and monitor your sales.</p>
         </div>
-
         <div class="admin">
-                <div>
-                    <strong><?= clean($adminName) ?></strong>
-                    <small>Administrator</small>
-                    <form method="post" action="logout.php">
-                        <button class="logout-button" type="submit">Sign out</button>
-                    </form>
-                </div>
+            <div>
+                <strong><?= clean($adminName) ?></strong>
+                <small>Administrator</small>
+                <form method="post" action="logout.php">
+                    <button class="logout-button" type="submit">Sign out</button>
+                </form>
             </div>
+        </div>
     </header>
 
     <?php if ($message !== ""): ?>

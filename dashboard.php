@@ -64,569 +64,9 @@ function clean($value) {
     <title>StockWise | Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="sidebar.css?v=18">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css?v=202612040011">
 </head>
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f7f7f7;
-    color: #282828;
-}
-
-.layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* SIDEBAR */
-.sidebar {
-    width: 250px;
-    background: #1c1c1c;
-    color: white;
-    padding: 25px 16px;
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 38px;
-}
-
-.brand-icon {
-    background: #727272;
-    padding: 11px 14px;
-    border-radius: 10px;
-    font-size: 22px;
-    font-weight: bold;
-}
-
-.brand h2 {
-    font-size: 20px;
-}
-
-.brand small {
-    display: block;
-    margin-top: 5px;
-    font-size: 9px;
-    color: #a8a8a8;
-    letter-spacing: 1px;
-}
-
-.menu-title,
-.eyebrow {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: #a5a5a5;
-    margin-bottom: 14px;
-    font-weight: bold;
-}
-
-.navigation {
-    display: grid;
-    gap: 7px;
-}
-
-.navigation a {
-    display: flex;
-    gap: 13px;
-    align-items: center;
-    color: #c7c7c7;
-    padding: 13px;
-    text-decoration: none;
-    border-radius: 9px;
-    transition: 0.2s;
-}
-
-.navigation a:hover,
-.navigation a.active {
-    background: #373737;
-    color: white;
-}
-
-.navigation a.active {
-    border-left: 3px solid #979797;
-}
-
-.sidebar-footer {
-    margin-top: auto;
-    padding-top: 22px;
-    border-top: 1px solid #373737;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 12px;
-}
-
-.sidebar-footer small {
-    display: block;
-    color: #a8a8a8;
-    margin-top: 5px;
-}
-
-.online-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #adadad;
-}
-
-/* MAIN CONTENT */
-.main-content {
-    flex: 1;
-    min-width: 0;
-    padding: 0 30px 30px;
-}
-
-.topbar {
-    min-height: 95px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #eaeaea;
-    margin-bottom: 25px;
-}
-
-.eyebrow {
-    color: #8a8a8a;
-    margin-bottom: 7px;
-}
-
-.topbar h1 {
-    font-size: 26px;
-}
-
-.admin {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 12px;
-}
-
-.admin small {
-    display: block;
-    color: #949494;
-    margin-top: 5px;
-}
-
-.admin form {
-    height: auto;
-    align-items: flex-start;
-    padding: 6px 0 0;
-    background: transparent;
-}
-
-.admin .logout-button {
-    min-height: 32px;
-    padding: 7px 12px;
-    border: 1px solid #7d7d7d;
-    border-radius: 7px;
-    background: #7d7d7d;
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1;
-}
-
-.admin .logout-button:hover {
-    background: #606060;
-    color: #fff;
-}
-
-.avatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 50%;
-    background: #e7e7e7;
-    color: #535353;
-    display: grid;
-    place-items: center;
-    font-weight: bold;
-}
-
-/* WELCOME BANNER */
-.welcome {
-    background: linear-gradient(120deg, #3b3b3b, #7d7d7d);
-    padding: 28px;
-    border-radius: 16px;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 22px;
-}
-
-.welcome p {
-    color: #d2d2d2;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-}
-
-.welcome h2 {
-    font-size: 23px;
-    margin-bottom: 9px;
-}
-
-.welcome span {
-    font-size: 12px;
-    color: #e7e7e7;
-}
-
-.button {
-    display: inline-block;
-    text-decoration: none;
-    text-align: center;
-    padding: 11px 15px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.light-button {
-    color: #4a4a4a;
-    background: white;
-    white-space: nowrap;
-}
-
-/* STATISTICS */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 22px;
-}
-
-.stat-card {
-    background: white;
-    border: 1px solid #ececec;
-    padding: 20px;
-    border-radius: 14px;
-    min-width: 0;
-}
-
-.stat-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    color: #7e7e7e;
-    font-size: 12px;
-}
-
-.icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.purple {
-    background: #ececec;
-    color: #6e6e6e;
-}
-
-.blue {
-    background: #efefef;
-    color: #6f6f6f;
-}
-
-.green {
-    background: #f3f3f3;
-    color: #7c7c7c;
-}
-
-.orange {
-    background: #f2f2f2;
-    color: #929292;
-}
-
-.stat-card h2 {
-    font-size: 27px;
-    margin: 15px 0 8px;
-    overflow-wrap: anywhere;
-}
-
-.stat-card .revenue {
-    font-size: 23px;
-}
-
-.stat-card p {
-    color: #959595;
-    font-size: 11px;
-}
-
-/* CONTENT PANELS */
-.content-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.panel {
-    background: white;
-    border: 1px solid #ececec;
-    border-radius: 14px;
-    padding: 21px;
-    min-width: 0;
-}
-
-.panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.panel-header h3 {
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-
-.panel-header p {
-    color: #959595;
-    font-size: 11px;
-}
-
-.panel-header > a {
-    text-decoration: none;
-    color: #6d6d6d;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* TABLE */
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    white-space: nowrap;
-    font-size: 12px;
-}
-
-th {
-    background: #fafafa;
-    color: #919191;
-    text-align: left;
-    font-size: 10px;
-    padding: 13px 10px;
-}
-
-td {
-    padding: 15px 10px;
-    border-bottom: 1px solid #f0f0f0;
-    color: #717171;
-}
-
-td strong {
-    color: #323232;
-}
-
-.amount {
-    font-weight: bold;
-    color: #323232;
-}
-
-.empty {
-    text-align: center;
-    padding: 25px;
-    color: #a3a3a3;
-    font-size: 12px;
-}
-
-/* INVENTORY ALERTS */
-.alert-count {
-    padding: 6px 9px;
-    border-radius: 7px;
-    background: #f3f3f3;
-    color: #848484;
-    font-weight: bold;
-}
-
-.alert-list {
-    display: grid;
-    gap: 16px;
-    margin-bottom: 20px;
-}
-
-.alert-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.product-icon {
-    display: grid;
-    place-items: center;
-    width: 35px;
-    height: 35px;
-    border-radius: 9px;
-    background: #f3f3f3;
-    color: #797979;
-}
-
-.product-details {
-    flex: 1;
-    min-width: 0;
-}
-
-.product-details strong {
-    display: block;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-}
-
-.product-details small {
-    display: block;
-    color: #9f9f9f;
-    margin-top: 5px;
-    font-size: 10px;
-}
-
-.badge {
-    font-size: 10px;
-    font-weight: bold;
-    padding: 6px 8px;
-    border-radius: 6px;
-    white-space: nowrap;
-}
-
-.badge.low {
-    background: #f4f4f4;
-    color: #808080;
-}
-
-.badge.out {
-    background: #ededed;
-    color: #5c5c5c;
-}
-
-.outline-button {
-    border: 1px solid #e2e2e2;
-    color: #404040;
-    background: white;
-}
-
-.full-button {
-    width: 100%;
-}
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0 25px;
-    color: #a3a3a3;
-    font-size: 10px;
-}
-
-/* RESPONSIVE DESIGN */
-@media (max-width: 1150px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .content-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 760px) {
-    .layout {
-        display: block;
-    }
-
-    .sidebar {
-        width: 100%;
-        padding: 16px;
-    }
-
-    .sidebar-footer,
-    .menu-title {
-        display: none;
-    }
-
-    .brand {
-        margin-bottom: 18px;
-    }
-
-    .navigation {
-        display: flex;
-        overflow-x: auto;
-    }
-
-    .navigation a {
-        white-space: nowrap;
-        padding: 10px;
-    }
-
-    .main-content {
-        padding: 0 14px;
-    }
-
-    .topbar {
-        min-height: 80px;
-    }
-
-    .welcome {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .stats-grid {
-        gap: 10px;
-    }
-
-    .stat-card {
-        padding: 14px;
-    }
-
-    .stat-card h2 {
-        font-size: 22px;
-    }
-
-    footer {
-        flex-direction: column;
-    }
-}
-
-@media print {
-    .sidebar,
-    .topbar,
-    .welcome,
-    footer {
-        display: none;
-    }
-
-    .main-content {
-        padding: 0;
-    }
-}
-</style>
 
 <body>
 
@@ -647,23 +87,23 @@ footer {
 
         <nav class="navigation">
             <a href="dashboard.php" class="active">
-                <span>▦</span> Dashboard
+                <span aria-hidden="true"><i class="bi bi-speedometer2"></i></span> Dashboard
             </a>
 
             <a href="product.php">
-                <span>□</span> Products
+                <span aria-hidden="true"><i class="bi bi-box-seam"></i></span> Products
             </a>
 
             <a href="suppliers.php">
-                <span>♧</span> Suppliers
+                <span aria-hidden="true"><i class="bi bi-truck"></i></span> Suppliers
             </a>
 
             <a href="sales.php">
-                <span>↗&#xFE0E;</span> Sales
+                <span aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span> Sales
             </a>
 
             <a href="reports.php">
-                <span>▤</span> Sales Reports
+                <span aria-hidden="true"><i class="bi bi-bar-chart-line"></i></span> Sales Reports
             </a>
         </nav>
 
@@ -715,7 +155,7 @@ footer {
             <div class="stat-card">
                 <div class="stat-heading">
                     <span>Total Products</span>
-                    <span class="icon purple">□</span>
+                    <span class="icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
                 </div>
 
                 <h2>
@@ -728,7 +168,7 @@ footer {
             <div class="stat-card">
                 <div class="stat-heading">
                     <span>Units in Stock</span>
-                    <span class="icon blue">▤</span>
+                    <span class="icon" aria-hidden="true"><i class="bi bi-boxes"></i></span>
                 </div>
 
                 <h2>
@@ -741,7 +181,7 @@ footer {
             <div class="stat-card">
                 <div class="stat-heading">
                     <span>Total Sales Revenue</span>
-                    <span class="icon green">₱</span>
+                    <span class="icon" aria-hidden="true"><i class="bi bi-cash-stack"></i></span>
                 </div>
 
                 <h2 class="revenue">
@@ -754,7 +194,7 @@ footer {
             <div class="stat-card">
                 <div class="stat-heading">
                     <span>Transactions</span>
-                    <span class="icon orange">↗</span>
+                    <span class="icon" aria-hidden="true"><i class="bi bi-receipt"></i></span>
                 </div>
 
                 <h2>
@@ -778,7 +218,7 @@ footer {
                         <p>Latest recorded transactions</p>
                     </div>
 
-                    <a href="reports.php">View Reports →</a>
+                    <a href="reports.php">View Reports <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="table-container">
@@ -870,7 +310,9 @@ footer {
 
                             <div class="alert-item">
 
-                                <div class="product-icon">□</div>
+                                <div class="product-icon" aria-hidden="true">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                </div>
 
                                 <div class="product-details">
                                     <strong>
@@ -913,14 +355,6 @@ footer {
             </div>
 
         </section>
-
-        <footer>
-            <span>
-                © <?= date("Y") ?> StockWise Product Management System
-            </span>
-
-            <span>HTML · CSS · JavaScript · PHP · MySQL</span>
-        </footer>
 
     </main>
 
