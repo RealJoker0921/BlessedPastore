@@ -96,7 +96,14 @@ if (isset($_GET["edit"])) {
 // Search products
 $search = trim($_GET["search"] ?? "");
 
-$stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC");
+$stmt = $pdo->prepare(
+    "SELECT * FROM products
+     WHERE name LIKE ? OR sku LIKE ? OR category LIKE ?
+     ORDER BY id DESC"
+);
+
+$keyword = "%" . $search . "%";
+$stmt->execute([$keyword, $keyword, $keyword]);
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 function clean($value) {
@@ -247,7 +254,7 @@ function peso($amount) {
             <h2>Product List</h2>
 
             <form method="GET" action="product.php" class="search-form">
-                <input id="productSearch" type="search" name="search"
+                <input type="search" name="search"
                        placeholder="Search name, SKU, or category"
                        value="<?= clean($search) ?>">
                 <button type="submit" class="btn-primary">Search</button>
@@ -268,27 +275,14 @@ function peso($amount) {
                         <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody id="productTableBody">
+                <tbody>
                 <?php if (!$products): ?>
                     <tr>
                         <td colspan="8">No products found.</td>
                     </tr>
                 <?php else: ?>
-                    <?php $visibleProductCount = 0; ?>
                     <?php foreach ($products as $product): ?>
-                        <?php
-                        $searchableProduct = $product["name"] . " "
-                            . $product["sku"] . " "
-                            . $product["category"];
-                        $matchesSearch = $search === ""
-                            || stripos($searchableProduct, $search) !== false;
-                        if ($matchesSearch) {
-                            $visibleProductCount++;
-                        }
-                        ?>
-                        <tr data-search="<?= clean(
-                            $searchableProduct
-                        ) ?>"<?= $matchesSearch ? "" : " hidden" ?>>
+                        <tr>
                             <td><?= clean($product["name"]) ?></td>
                             <td><?= clean($product["sku"]) ?></td>
                             <td><?= clean($product["category"]) ?></td>
@@ -326,9 +320,6 @@ function peso($amount) {
                             </td>
                         </tr>
                     <?php endforeach; ?>
-                    <tr id="noProductMatches"<?= $visibleProductCount > 0 ? " hidden" : "" ?>>
-                        <td colspan="7">No products match your search.</td>
-                    </tr>
                 <?php endif; ?>
                 </tbody>
             </table>
@@ -343,30 +334,6 @@ function confirmProductDelete(id, name) {
     if (window.confirm(`Are you sure you want to delete product "${name}"?`)) {
         window.location.href = `product.php?delete=${encodeURIComponent(id)}`;
     }
-}
-
-const productSearch = document.getElementById("productSearch");
-const noProductMatches = document.getElementById("noProductMatches");
-
-if (productSearch && noProductMatches) {
-    const productRows = Array.from(
-        document.querySelectorAll("#productTableBody tr[data-search]")
-    );
-
-    productSearch.addEventListener("input", () => {
-        const query = productSearch.value.trim().toLocaleLowerCase();
-        let visibleRows = 0;
-
-        productRows.forEach((row) => {
-            const matches = row.dataset.search.toLocaleLowerCase().includes(query);
-            row.hidden = !matches;
-            if (matches) {
-                visibleRows += 1;
-            }
-        });
-
-        noProductMatches.hidden = visibleRows > 0;
-    });
 }
 </script>
 </body>
