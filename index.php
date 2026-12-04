@@ -99,40 +99,87 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Owner Sign In</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css?v=202612040011">
+    <title>Blessed Pastore | Owner Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/login.css?v=202612042222">
 </head>
 <body>
 
-<div class="container login-card" id="container">
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.php" aria-label="Blessed Pastore home">
+            <span class="brand-mark" aria-hidden="true">B</span>
+            <span>Blessed Pastore</span>
+        </a>
+        <a class="nav-cta" href="register.php">Create account</a>
+    </nav>
+</header>
+
+<main class="page-main">
+    <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> INVENTORY MANAGEMENT FOR YOUR STORE</p>
+            <h1 id="heroTitle"><span>KNOW YOUR</span><span class="headline-muted">STOCK.</span></h1>
+            <p class="hero-description">
+                Keep your shelves organized, track every sale, and make confident decisions for your store.
+            </p>
+            <p class="connection-status"><span class="status-dot"></span> Database connected</p>
+        </div>
+
+<section class="login-window" id="container" aria-label="Owner sign in">
+    <div class="window-bar">
+        <div class="window-dots" aria-hidden="true">
+            <span class="window-dot dot-red"></span>
+            <span class="window-dot dot-yellow"></span>
+            <span class="window-dot dot-green"></span>
+        </div>
+        <span class="window-title">Blessed Pastore <span aria-hidden="true">·</span> Owner sign in</span>
+        <span class="window-bar-spacer" aria-hidden="true"></span>
+    </div>
+    <div class="window-content">
+        <div class="welcome-row">
+            <div>
+                <p class="window-kicker">OWNER PORTAL</p>
+                <h2>Welcome back</h2>
+            </div>
+            <div class="mini-chart" aria-hidden="true">
+                <span class="chart-bar chart-bar-1"></span>
+                <span class="chart-bar chart-bar-2"></span>
+                <span class="chart-bar chart-bar-3"></span>
+                <span class="chart-bar chart-bar-4"></span>
+                <span class="chart-bar chart-bar-5"></span>
+                <span class="chart-bar chart-bar-6"></span>
+                <span class="chart-bar chart-bar-7"></span>
+            </div>
+        </div>
     <!-- SIGN IN FORM -->
     <div class="form-container sign-in-container<?= $showForgot ? " is-hidden" : "" ?>">
         <form id="signinForm" class="login-form" method="post">
-            <div class="login-brand">
-                <span class="login-logo" aria-hidden="true">B</span>
-                <span class="login-brand-copy">
-                    <strong>Blessed Pastore</strong>
-                    <small>Sari-sari Store</small>
-                </span>
-            </div>
-
-            <h1>Owner Sign In</h1>
-            <p class="login-subtitle">Enter your credentials to manage your store.</p>
-
             <input type="hidden" name="action" value="signin">
             <div class="login-field">
-                <label for="signinEmail">Email</label>
-                <input id="signinEmail" type="email" name="signinEmail"
-                       value="<?= htmlspecialchars($signinEmail, ENT_QUOTES, "UTF-8") ?>"
-                       autocomplete="username" required>
+                <label for="signinEmail">Email address</label>
+                <div class="input-wrap">
+                    <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+                        <path d="m4.5 7 7.5 5.5L19.5 7"></path>
+                    </svg>
+                    <input id="signinEmail" type="email" name="signinEmail"
+                           value="<?= htmlspecialchars($signinEmail, ENT_QUOTES, "UTF-8") ?>"
+                           placeholder="you@example.com" autocomplete="username" required>
+                </div>
             </div>
 
             <div class="login-field">
                 <label for="signinPassword">Password</label>
-                <div class="password-input-wrapper">
+                <div class="input-wrap">
+                    <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path>
+                    </svg>
                     <input id="signinPassword" type="password" name="signinPassword"
-                           autocomplete="current-password" required>
+                           placeholder="Enter your password" autocomplete="current-password" required>
                     <button id="passwordToggle" class="password-toggle" type="button"
                             aria-label="Show password" aria-pressed="false"
                             aria-controls="signinPassword">
@@ -144,7 +191,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </div>
             </div>
 
-            <div class="forgot-row">
+            <div class="form-options">
+                <label class="remember-option">
+                    <input type="checkbox">
+                    <span>Remember me</span>
+                </label>
                 <button id="showForgotButton" class="forgot-link" type="button">
                     Forgot password?
                 </button>
@@ -156,11 +207,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </p>
             <?php endif; ?>
 
-            <button class="login-submit" type="submit">SIGN IN</button>
-            <p class="login-account-row">
-                Don't have an account?
-                <a class="login-account-link" href="register.php">Create account</a>
-            </p>
+            <button class="login-submit" type="submit">
+                <span>Sign in</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                </svg>
+            </button>
         </form>
     </div>
 
@@ -169,22 +221,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <form id="forgotForm" class="login-form" method="post">
             <button id="backToSigninButton" class="back-link" type="button">&larr; Back to sign in</button>
 
-            <h1>Reset Password</h1>
-            <p class="login-subtitle">Enter your account email and choose a new password.</p>
+            <h2 class="reset-title">Reset password</h2>
+            <p class="reset-description">Enter your account email and choose a new password.</p>
 
             <input type="hidden" name="action" value="forgot">
             <div class="login-field">
-                <label for="forgotEmail">Email</label>
-                <input id="forgotEmail" type="email" name="forgotEmail"
-                       value="<?= htmlspecialchars($forgotEmail, ENT_QUOTES, "UTF-8") ?>"
-                       autocomplete="email" required>
+                <label for="forgotEmail">Email address</label>
+                <div class="input-wrap">
+                    <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect>
+                        <path d="m4.5 7 7.5 5.5L19.5 7"></path>
+                    </svg>
+                    <input id="forgotEmail" type="email" name="forgotEmail"
+                           value="<?= htmlspecialchars($forgotEmail, ENT_QUOTES, "UTF-8") ?>"
+                           placeholder="you@example.com" autocomplete="email" required>
+                </div>
             </div>
 
             <div class="login-field">
                 <label for="newPassword">New Password</label>
-                <div class="password-input-wrapper">
+                <div class="input-wrap">
+                    <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path>
+                    </svg>
                     <input id="newPassword" type="password" name="newPassword"
-                           autocomplete="new-password" minlength="8" required>
+                           placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
                     <button class="password-toggle reset-password-toggle" type="button"
                             aria-label="Show new password" aria-pressed="false"
                             aria-controls="newPassword">
@@ -198,9 +260,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="login-field">
                 <label for="confirmPassword">Confirm Password</label>
-                <div class="password-input-wrapper">
+                <div class="input-wrap">
+                    <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <rect x="4.5" y="10" width="15" height="10" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"></path>
+                    </svg>
                     <input id="confirmPassword" type="password" name="confirmPassword"
-                           autocomplete="new-password" minlength="8" required>
+                           placeholder="Re-enter your password" autocomplete="new-password" minlength="8" required>
                     <button class="password-toggle reset-password-toggle" type="button"
                             aria-label="Show confirm password" aria-pressed="false"
                             aria-controls="confirmPassword">
@@ -218,10 +284,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 </p>
             <?php endif; ?>
 
-            <button class="login-submit" type="submit">RESET PASSWORD</button>
+            <button class="login-submit" type="submit">
+                <span>Reset password</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M5 12h14m-6-6 6 6-6 6"></path>
+                </svg>
+            </button>
         </form>
     </div>
+    </div>
 </div>
+
+    </section>
+</main>
+
+<section class="feature-strip" aria-label="Blessed Pastore features">
+    <div class="feature-grid">
+        <article class="feature-item">
+            <div><h2>Track stock</h2><p>Keep every item organized and up to date.</p></div>
+        </article>
+        <article class="feature-item">
+            <div><h2>Record sales</h2><p>Log transactions as your store gets busy.</p></div>
+        </article>
+        <article class="feature-item">
+            <div><h2>Low stock alerts</h2><p>Know when it is time to restock essentials.</p></div>
+        </article>
+        <article class="feature-item">
+            <div><h2>Sales reports</h2><p>Review your store's performance over time.</p></div>
+        </article>
+    </div>
+</section>
 
 <script>
 const passwordInput = document.getElementById("signinPassword");
@@ -278,7 +370,6 @@ document.querySelectorAll(".reset-password-toggle").forEach((toggle) => {
     });
 });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="script.js"></script>
 </body>
 </html>
