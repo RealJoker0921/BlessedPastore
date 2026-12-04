@@ -95,17 +95,7 @@ if (isset($_GET["edit"])) {
 // Search suppliers
 $search = trim($_GET["search"] ?? "");
 
-$stmt = $pdo->prepare(
-    "SELECT * FROM suppliers
-     WHERE company_name LIKE ?
-        OR contact_person LIKE ?
-        OR email LIKE ?
-        OR phone LIKE ?
-     ORDER BY id DESC"
-);
-
-$keyword = "%" . $search . "%";
-$stmt->execute([$keyword, $keyword, $keyword, $keyword]);
+$stmt = $pdo->query("SELECT * FROM suppliers ORDER BY id DESC");
 $suppliers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 function clean($value) {
@@ -248,8 +238,7 @@ function clean($value) {
         font-size: 14px;
     }
 
-    .form-group input:focus,
-    .search-form input:focus {
+    .form-group input:focus {
         outline: 2px solid #93c5fd;
         border-color: #2563eb;
     }
@@ -317,19 +306,6 @@ function clean($value) {
         margin-bottom: 0;
     }
 
-    .search-form {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .search-form input {
-        min-width: 220px;
-        padding: 10px;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-    }
-
     .table-container {
         width: 100%;
         overflow-x: auto;
@@ -390,12 +366,6 @@ function clean($value) {
 
         .section-heading {
             align-items: stretch;
-        }
-
-        .search-form input {
-            min-width: 0;
-            width: 100%;
-            box-sizing: border-box;
         }
 
         .panel {
@@ -692,7 +662,7 @@ function clean($value) {
             <h2>Supplier List</h2>
 
             <form method="GET" action="suppliers.php" class="search-form">
-                <input type="search" name="search"
+                <input id="supplierSearch" type="search" name="search"
                        placeholder="Search suppliers..."
                        value="<?= clean($search) ?>">
 
@@ -714,14 +684,26 @@ function clean($value) {
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="supplierTableBody">
                     <?php if (empty($suppliers)): ?>
                         <tr>
                             <td colspan="7">No suppliers found.</td>
                         </tr>
                     <?php else: ?>
+                        <?php $visibleSupplierCount = 0; ?>
                         <?php foreach ($suppliers as $supplier): ?>
-                            <tr>
+                            <?php
+                            $searchableSupplier = $supplier["company_name"] . " "
+                                . $supplier["contact_person"] . " "
+                                . $supplier["email"] . " "
+                                . $supplier["phone"];
+                            $matchesSearch = $search === ""
+                                || stripos($searchableSupplier, $search) !== false;
+                            if ($matchesSearch) {
+                                $visibleSupplierCount++;
+                            }
+                            ?>
+                            <tr data-search="<?= clean($searchableSupplier) ?>"<?= $matchesSearch ? "" : " hidden" ?>>
                                 <td><?= clean($supplier["company_name"]) ?></td>
                                 <td><?= clean($supplier["contact_person"]) ?></td>
                                 <td><?= clean($supplier["email"]) ?></td>
@@ -747,6 +729,9 @@ function clean($value) {
                                 </td>
                             </tr>
                         <?php endforeach; ?>
+                        <tr id="noSupplierMatches"<?= $visibleSupplierCount > 0 ? " hidden" : "" ?>>
+                            <td colspan="6">No suppliers match your search.</td>
+                        </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -763,7 +748,31 @@ function clean($value) {
         if (confirmed) {
             window.location.href = `suppliers.php?delete=${id}`;
         }
-    }   
+    }
+
+    const supplierSearch = document.getElementById("supplierSearch");
+    const noSupplierMatches = document.getElementById("noSupplierMatches");
+
+    if (supplierSearch && noSupplierMatches) {
+        const supplierRows = Array.from(
+            document.querySelectorAll("#supplierTableBody tr[data-search]")
+        );
+
+        supplierSearch.addEventListener("input", () => {
+            const query = supplierSearch.value.trim().toLocaleLowerCase();
+            let visibleRows = 0;
+
+            supplierRows.forEach((row) => {
+                const matches = row.dataset.search.toLocaleLowerCase().includes(query);
+                row.hidden = !matches;
+                if (matches) {
+                    visibleRows += 1;
+                }
+            });
+
+            noSupplierMatches.hidden = visibleRows > 0;
+        });
+    }
 </script>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
