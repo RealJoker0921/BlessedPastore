@@ -319,8 +319,9 @@ function clean($value) {
 
     .search-form {
         display: flex;
+        align-items: center;
         gap: 8px;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
 
     .search-form input {
@@ -716,12 +717,12 @@ function clean($value) {
 
                 <tbody>
                     <?php if (empty($suppliers)): ?>
-                        <tr>
-                            <td colspan="7">No suppliers found.</td>
+                        <tr id="noSuppliersRow">
+                            <td colspan="6">No suppliers found.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($suppliers as $supplier): ?>
-                            <tr>
+                            <tr data-supplier-row>
                                 <td><?= clean($supplier["company_name"]) ?></td>
                                 <td><?= clean($supplier["contact_person"]) ?></td>
                                 <td><?= clean($supplier["email"]) ?></td>
@@ -748,6 +749,9 @@ function clean($value) {
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
+                    <tr id="noMatchingSuppliersRow" hidden>
+                        <td colspan="6">No matching suppliers.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -756,6 +760,42 @@ function clean($value) {
 </main>
 </div>
 <script>
+    const supplierSearchInput = document.querySelector(
+        '.search-form input[name="search"]'
+    );
+    const supplierRows = Array.from(
+        document.querySelectorAll("[data-supplier-row]")
+    );
+    const noSuppliersRow = document.getElementById("noSuppliersRow");
+    const noMatchingSuppliersRow = document.getElementById(
+        "noMatchingSuppliersRow"
+    );
+
+    supplierSearchInput.addEventListener("input", () => {
+        const query = supplierSearchInput.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+
+        supplierRows.forEach((row) => {
+            const searchableText = Array.from(row.cells)
+                .slice(0, 4)
+                .map((cell) => cell.textContent)
+                .join(" ")
+                .toLocaleLowerCase();
+            const matches = searchableText.includes(query);
+
+            row.hidden = !matches;
+            if (matches) {
+                visibleCount += 1;
+            }
+        });
+
+        if (noSuppliersRow) {
+            noSuppliersRow.hidden = query !== "";
+        }
+
+        noMatchingSuppliersRow.hidden = query === "" || visibleCount > 0;
+    });
+
     function confirmSupplierDelete(id, name) {
     const confirmed = confirm(
         `Are you sure you want to delete supplier "${name}"?`);

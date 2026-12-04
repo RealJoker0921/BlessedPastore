@@ -277,12 +277,12 @@ function peso($amount) {
                 </thead>
                 <tbody>
                 <?php if (!$products): ?>
-                    <tr>
-                        <td colspan="8">No products found.</td>
+                    <tr id="noProductsRow">
+                        <td colspan="7">No products found.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($products as $product): ?>
-                        <tr>
+                        <tr data-product-row>
                             <td><?= clean($product["name"]) ?></td>
                             <td><?= clean($product["sku"]) ?></td>
                             <td><?= clean($product["category"]) ?></td>
@@ -321,6 +321,9 @@ function peso($amount) {
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>
+                    <tr id="noMatchingProductsRow" hidden>
+                        <td colspan="7">No matching products.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -330,6 +333,42 @@ function peso($amount) {
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script>
+const productSearchInput = document.querySelector(
+    '.search-form input[name="search"]'
+);
+const productRows = Array.from(
+    document.querySelectorAll("[data-product-row]")
+);
+const noProductsRow = document.getElementById("noProductsRow");
+const noMatchingProductsRow = document.getElementById(
+    "noMatchingProductsRow"
+);
+
+productSearchInput.addEventListener("input", () => {
+    const query = productSearchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+
+    productRows.forEach((row) => {
+        const searchableText = Array.from(row.cells)
+            .slice(0, 3)
+            .map((cell) => cell.textContent)
+            .join(" ")
+            .toLocaleLowerCase();
+        const matches = searchableText.includes(query);
+
+        row.hidden = !matches;
+        if (matches) {
+            visibleCount += 1;
+        }
+    });
+
+    if (noProductsRow) {
+        noProductsRow.hidden = query !== "";
+    }
+
+    noMatchingProductsRow.hidden = query === "" || visibleCount > 0;
+});
+
 function confirmProductDelete(id, name) {
     if (window.confirm(`Are you sure you want to delete product "${name}"?`)) {
         window.location.href = `product.php?delete=${encodeURIComponent(id)}`;
